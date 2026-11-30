@@ -1,0 +1,20 @@
+{
+  "id": "gift-cards",
+  "awAppId": "47910808",
+  "name": "Подарочные карты",
+  "tagline": "Мировые бренды ближе к вам",
+  "description": "Подарочные карты мировых брендов с баланса Antarctic Wallet. Выберите страну и бренд, номинал или подписку и оплатите в USDT. Сумма видна до оплаты.\n\nКод приходит за несколько секунд: скопируйте его или отправьте в подарок. Карта остаётся в «Мои карты» и действует в аккаунте выбранного региона. Если код не выдадут, деньги вернутся сами. Выданный код не возвращается.",
+  "category": "shopping",
+  "developer": {
+    "name": "Kitron",
+    "website": "https://kitron.tech",
+    "support": "https://t.me/kitrontech"
+  },
+  "icon": "icon.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg",
+    "screenshots/4.jpg"
+  ]
+}
