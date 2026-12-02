@@ -1,0 +1,19 @@
+{
+  "id": "safe-stars",
+  "awAppId": "98259648",
+  "name": "SafeStars",
+  "tagline": "Telegram Stars и Premium за USDT",
+  "description": "Покупайте Telegram Stars и Telegram Premium с баланса Antarctic Wallet — себе или другу.\n\nВыберите количество звёзд (от 50) или Premium на 3, 6 или 12 месяцев, укажите @username получателя и оплатите в USDT. Цена видна до оплаты. Перед покупкой Premium приложение проверит, что получателю его можно подарить.\n\nПосле оплаты в кошельке звёзды или Premium доставляются на аккаунт получателя автоматически. Статус каждого заказа — во вкладке «История».\n\nЕсли доставить не удалось, деньги автоматически вернутся в ваш кошелёк Antarctic Wallet. Вопросы по заказу — в поддержку в Telegram, ссылка есть в профиле и в карточке заказа.",
+  "category": "shopping",
+  "developer": {
+    "name": "SafeStars",
+    "support": "https://t.me/safestarts_support_bot"
+  },
+  "icon": "icon.png",
+  "screenshots": [
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png",
+    "screenshots/4.png"
+  ]
+}
