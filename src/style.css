@@ -2,6 +2,7 @@
   --bg: #f5f5f8; --card: #fff; --text: #0b0d1a; --muted: #8a8d9a; --line: #e6e7ee;
   --blue: #0a7aff; --blue-soft: #e6eefb; --field: #ebebf0;
   color-scheme: light dark;
+  overscroll-behavior-x: none;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --bg: #0b0d14; --card: #171922; --text: #f2f3f8; --muted: #8b8fa0; --line: #262835; --blue-soft: #16243c; --field: #1c1e29; }
