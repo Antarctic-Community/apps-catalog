@@ -95,6 +95,100 @@ function goBack(router) {
   else router.push({ name: 'home' })
 }
 
+// Свайп вправо от левого края — то же действие, что кнопка «Назад» кошелька.
+// С середины экрана жест не берём: там горизонтальные ленты баннеров и скриншотов.
+const BACK_SWIPE_EDGE = 24
+const BACK_SWIPE_LOCK = 12
+const BACK_SWIPE_DISTANCE = 72
+let swipeBound = false
+
+function pageLeft() {
+  const page = document.querySelector('main.page')
+  return page ? page.getBoundingClientRect().left : 0
+}
+
+function fromLeftEdge(x) {
+  return x <= BACK_SWIPE_EDGE || x - pageLeft() <= BACK_SWIPE_EDGE
+}
+
+function horizontalScroll(node) {
+  while (node && node !== document.documentElement) {
+    if (node instanceof Element && node.scrollWidth > node.clientWidth + 1) {
+      const overflow = getComputedStyle(node).overflowX
+      if (overflow === 'auto' || overflow === 'scroll' || overflow === 'overlay') return node
+    }
+    node = node.parentElement
+  }
+  return null
+}
+
+function bindBackSwipe(router) {
+  if (swipeBound) return
+  swipeBound = true
+  let swipe = null
+
+  function reset() {
+    swipe = null
+  }
+
+  function onStart(event) {
+    if (event.touches.length !== 1) {
+      reset()
+      return
+    }
+    if (swipe || router.currentRoute.value.name === 'home') return
+    const touch = event.touches[0]
+    if (!fromLeftEdge(touch.clientX)) return
+    const field = event.target?.closest?.('input, textarea, select')
+    if (field) return
+    const scroller = horizontalScroll(event.target)
+    if (scroller && scroller.scrollLeft > 0) return
+    swipe = { x: touch.clientX, y: touch.clientY, locked: false }
+  }
+
+  function onMove(event) {
+    if (!swipe) return
+    if (event.touches.length !== 1) {
+      reset()
+      return
+    }
+    const touch = event.touches[0]
+    const dx = touch.clientX - swipe.x
+    const dy = touch.clientY - swipe.y
+    if (!swipe.locked) {
+      if (Math.abs(dy) > BACK_SWIPE_LOCK && Math.abs(dy) > Math.abs(dx)) {
+        reset()
+        return
+      }
+      if (dx > BACK_SWIPE_LOCK && dx > Math.abs(dy)) swipe.locked = true
+    }
+    if (swipe?.locked && event.cancelable) event.preventDefault()
+  }
+
+  function onEnd(event) {
+    if (!swipe) return
+    const touch = event.changedTouches[0]
+    const dx = touch ? touch.clientX - swipe.x : 0
+    const dy = touch ? touch.clientY - swipe.y : 0
+    const locked = swipe.locked
+    reset()
+    if (!locked || dx < BACK_SWIPE_DISTANCE || dx <= Math.abs(dy)) return
+    goBack(router)
+    const eat = (click) => {
+      click.preventDefault()
+      click.stopPropagation()
+      window.removeEventListener('click', eat, true)
+    }
+    window.addEventListener('click', eat, true)
+    setTimeout(() => window.removeEventListener('click', eat, true), 500)
+  }
+
+  window.addEventListener('touchstart', onStart, { capture: true, passive: true })
+  window.addEventListener('touchmove', onMove, { capture: true, passive: false })
+  window.addEventListener('touchend', onEnd, { capture: true })
+  window.addEventListener('touchcancel', reset, { capture: true })
+}
+
 function bindRouter(router) {
   if (routerBound) return
   routerBound = true
@@ -178,6 +272,7 @@ function ensureHost(router) {
 // Скоупы каталогу не нужны: он только открывает другие апки.
 export function initHost(router) {
   boundRouter = router
+  bindBackSwipe(router)
   void ensureHost(router)
 }
 
