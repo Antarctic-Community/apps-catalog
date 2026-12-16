@@ -1,0 +1,13 @@
+{
+  "id": "avecash",
+  "awAppId": "56398649",
+  "name": "AVECASH",
+  "tagline": "Цифровые товары и подарки",
+  "description": "Покупайте цифровые товары, включая Telegram Stars и товары Roblox. Выберите услугу, укажите необходимые данные и подтвердите оплату в Antarctic Wallet.",
+  "category": "shopping",
+  "developer": {
+    "name": "OneBro Apps"
+  },
+  "icon": "icon.png",
+  "screenshots": []
+}
