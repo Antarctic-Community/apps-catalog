@@ -1,0 +1,9 @@
+{
+  "id": "plan-vpn",
+  "awAppId": "27216699",
+  "name": "Plan VPN",
+  "tagline": "Бесплатный VPN",
+  "description": "Plan VPN — VPN-сервис, который открывается через мини-приложение в Telegram.",
+  "category": "other",
+  "icon": "icon.jpg"
+}
