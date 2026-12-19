@@ -3,11 +3,11 @@
   "awAppId": "88012196",
   "name": "OdinStore",
   "tagline": "Игры, подписки и подарочные карты",
-  "description": "В OdinStore можно пополнить Steam, купить Telegram Stars и Telegram Premium, выбрать подарочные карты Apple, Xbox и PlayStation.\n\nВыберите регион и номинал или срок подписки. Перед оформлением заказа вы увидите цену и доступное количество. Оплата проходит через Antarctic Wallet. История заказов доступна в разделе «Покупки».",
+  "description": "Все цифровые товары в одном месте: подарочные карты Apple и других брендов, пополнение баланса Steam, игры в подарок в Steam, Telegram Stars и Premium, подписки Netflix, Disney, Twitch, Discord и Xbox Game Pass. В каталоге также есть ключи для игр, пополнение внутриигрового баланса, товары для PlayStation и Xbox и другие игровые услуги. Выбирайте нужный товар и оформляйте заказ прямо в Antarctic Wallet.",
   "category": "shopping",
   "developer": {
     "name": "OdinGroup",
-    "website": "https://odingroup.pro",
+    "website": "https://shop.odingroup.pro",
     "support": "https://t.me/odingroupsupport"
   },
   "icon": "icon.jpg",
