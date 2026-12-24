@@ -1,0 +1,15 @@
+{
+  "id": "odinstore",
+  "awAppId": "88012196",
+  "name": "OdinStore",
+  "tagline": "Все цифровые товары в одном месте",
+  "description": "Все цифровые товары в одном месте: подарочные карты Apple и других брендов, пополнение баланса Steam, игры в подарок в Steam, Telegram Stars и Premium, подписки Netflix, Disney, Twitch, Discord и Xbox Game Pass. В каталоге также есть ключи для игр, пополнение внутриигрового баланса, товары для PlayStation и Xbox и другие игровые услуги. Выбирайте нужный товар и оформляйте заказ прямо в Antarctic Wallet.",
+  "category": "shopping",
+  "developer": {
+    "name": "OdinGroup",
+    "website": "https://shop.odingroup.pro",
+    "support": "https://t.me/odingroupsupport"
+  },
+  "icon": "icon.jpg",
+  "screenshots": ["screenshots/1.png", "screenshots/2.png", "screenshots/3.png"]
+}
